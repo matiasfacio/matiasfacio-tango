@@ -2,7 +2,7 @@ import React from "react";
 import DisplayMessage from "./DisplayMessage";
 import styled, { css } from "styled-components";
 
-const APPID = process.env.REACT_APP_APP_ID;
+const APPID = import.meta.env.REACT_APP_APP_ID;
 
 export default function WeatherWidget() {
   const [isLoading, setIsLoading] = React.useState(false);

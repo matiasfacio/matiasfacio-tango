@@ -1,5 +1,5 @@
 import React from "react";
-import Deletrear from "../components/Deletrear.js";
+import Deletrear from "../components/Deletrear";
 import styled, { keyframes } from "styled-components";
 
 const Presentation = () => {
