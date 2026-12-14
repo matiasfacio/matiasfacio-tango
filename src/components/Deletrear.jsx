@@ -1,33 +1,20 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 
+const TEXT = "Tango Argentino";
+const SPEED = 50;
+
 const Deletrear = () => {
   const [finalString, setFinalString] = useState("");
 
-  const printString = (a, speed, text) => {
-    if (a === 0) {
-      setTimeout(() => {
-        setFinalString((prevState) => prevState + text[a]);
-      }, speed);
-    } else {
-      setTimeout(() => {
-        setFinalString((prevState) => prevState + text[a]);
-        printString(a - 1, speed, text);
-      }, speed);
-    }
-  };
-
   useEffect(() => {
-    const chain = "Tango Argentino";
-    const speed = 50;
-    const list = chain.split("");
-    const copiedList = [];
-    list.map((letter, index) => {
-      return (copiedList[(index + 1 - list.length) * -1] = letter);
-    });
-    const i = list.length;
-    printString(i - 1, speed, copiedList);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    let count = 0;
+    const id = setInterval(() => {
+      count += 1;
+      setFinalString(TEXT.slice(0, count));
+      if (count === TEXT.length) clearInterval(id);
+    }, SPEED);
+    return () => clearInterval(id);
   }, []);
 
   return <Letter>{finalString}</Letter>;
