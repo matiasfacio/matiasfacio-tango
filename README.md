@@ -1,68 +1,51 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Matias Facio – Tango Argentino
 
-## Available Scripts
+Website for Matias Facio, built with React 18 and [Vite](https://vite.dev).
 
-In the project directory, you can run:
+## Requirements
 
-### `npm start`
+- Node.js 26 (the exact version is in `.nvmrc`; with nvm, run `nvm install && nvm use`)
+- Yarn 1. Node 25+ no longer ships Corepack, so install it once per Node version:
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+  ```sh
+  npm install -g yarn@1
+  ```
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+## Setup
 
-### `npm test`
+```sh
+yarn install
+```
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Create a `.env` file in the project root for the weather widget:
 
-### `npm run build`
+```sh
+REACT_APP_APP_ID=your-openweathermap-api-key
+```
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Only variables starting with `REACT_APP_` are exposed to the app (see `envPrefix` in `vite.config.js`). Read them with `import.meta.env.REACT_APP_...`.
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+## Scripts
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Command        | What it does                                                    |
+| -------------- | --------------------------------------------------------------- |
+| `yarn start`   | Starts the dev server at http://localhost:3000 with hot reload  |
+| `yarn dev`     | Same as `yarn start`                                            |
+| `yarn build`   | Builds the production site into `build/`                        |
+| `yarn preview` | Serves the contents of `build/` locally to check the production build |
 
-### `npm run eject`
+## Project structure
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+- `index.html` – the HTML entry point (Vite keeps it in the project root, not in `public/`)
+- `src/` – React components; files containing JSX use the `.jsx` extension
+- `public/` – static files copied as-is into `build/` (favicons, `impressum.html`, `robots.txt`, …)
+- `vite.config.js` – Vite configuration
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Deployment (Netlify)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+- Build command: `yarn build`
+- Publish directory: `build`
+- Node version: read from `.nvmrc`. A `NODE_VERSION` environment variable in the Netlify dashboard overrides it.
+- Set `REACT_APP_APP_ID` in Netlify's environment variables, because `.env` is not committed.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+The site uses `HashRouter`, so no redirect rules are needed.
